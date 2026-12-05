@@ -105,6 +105,11 @@ func (w *Writer) loop(ctx context.Context) {
 
 	flush := func() {
 		if eventCount == 0 && len(pending.Resources) == 0 && len(pending.Scopes) == 0 {
+			if timer != nil {
+				timer.Stop()
+				timer = nil
+				timerC = nil
+			}
 			return
 		}
 		// 30s covers the worst-case commit: a WAL autocheckpoint firing
